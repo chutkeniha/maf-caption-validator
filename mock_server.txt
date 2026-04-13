@@ -1,0 +1,21 @@
+package main
+
+import (
+	"encoding/json"
+	"io"
+	"log"
+	"net/http"
+)
+
+func main() {
+	http.HandleFunc("/lang", func(w http.ResponseWriter, r *http.Request) {
+		body, _ := io.ReadAll(r.Body)
+		_ = body
+
+		resp := map[string]string{"lang": "en-US"}
+		json.NewEncoder(w).Encode(resp)
+	})
+
+	log.Println("mock server running on :8080")
+	http.ListenAndServe(":8080", nil)
+}
